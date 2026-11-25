@@ -5,7 +5,8 @@ Example: 99117429500405503
 The existing link text will be changed from ‘Link to Online Resource’ to ‘Link to the web archive’ 
 An additional note is inserted below: 'In the web archive, select a year and a date marked in blue to access the archived website.' 
 
-The MutationObserver is only created if there is a corresponding link in the Store, in order to bridge the gap until the OTB link is rendered.
+The MutationObserver is only created if there is a corresponding link in the Store,
+in order to bridge the gap until the OTB link is rendered.
 */
 // https://jira.ethz.ch/browse/SLSP-2014
 
@@ -102,7 +103,7 @@ export class EthWaybackComponent {
     this.attachObserver(viewitContainer);
   }
 
-  // retries once the container shows up, since the store may flip to true before it's rendered
+  // retries once the container shows up
   private observeContainerAppearance(): void {
     if (this.containerWaitObserver) return;
 

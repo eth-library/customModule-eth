@@ -1,14 +1,13 @@
 // A DNB service is used to check whether there is a digitized table of contents
 // and a link to it is rendered (if there is no Alma TOC link).
-// If there are Alma links, these are rendered in record availability section
+// If there are Alma links, these are rendered in record availability section and DNB service is not asked.
 // https://jira.ethz.ch/browse/SLSP-1988
 
 /*
-991029346049705501
-990050929800205503
-990102508570205503
-991171276031605501
-990016261860205503
+990050929800205503 (Alma Link)
+990102508570205503 (Alma Link)
+991171276031605501 (DNB Link)
+990016261860205503 (DNB Link)
 */
 
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
