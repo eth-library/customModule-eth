@@ -3,6 +3,9 @@
 # Compiled output
 /dist
 
+#misc
+/misc/libkey_nde_config.json
+
 # Node
 /node_modules
 npm-debug.log
