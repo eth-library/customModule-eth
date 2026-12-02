@@ -3,9 +3,6 @@
 # Compiled output
 /dist
 
-#misc
-/misc/libkey_nde_config.json
-
 # Node
 /node_modules
 npm-debug.log
@@ -43,3 +40,5 @@ m3-theme.scss
 CLAUDE.md
 .claude/
 /docs
+
+misc/libkey_nde_config.json
