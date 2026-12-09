@@ -80,6 +80,10 @@ nde-loans .loans-divider-actions mat-divider{
     display: none!important;
 }
 
+/* hide Virtual Browse on Full Display */
+#brief\.results\.tabs\.browseshelf { display: none; }
+
+
 /* otb there is a fixedheight which causes overlapping with footer*/
 nde-personal-details>mat-card {
     height: auto !important;
@@ -127,10 +131,10 @@ nde-personal-details>mat-card {
 /* Hide elements from slsp central package */
 /*****************************************/
 /* edit account settings */
-.slsp-edit-details,
+/*.slsp-edit-details,
 .slsp-edit-details-divider {
     display: none;
-}
+}*/
 
 /* login dialog: register/help */
 .slsp-login-box-links {

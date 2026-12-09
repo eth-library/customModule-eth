@@ -1,7 +1,6 @@
 import { EthMatomoComponent } from '../eth-matomo/eth-matomo.component';
 import { EthFullDisplaySideBarAfterComponent } from '../eth-full-display-side-bar-after/eth-full-display-side-bar-after.component';
 import { EthRegistrationLinkComponent } from '../eth-registration-link/eth-registration-link.component';
-import { EthChangeAddressComponent } from '../eth-change-address/eth-change-address.component';
 import { EthIdpWarningComponent } from '../eth-idp-warning/eth-idp-warning.component';
 import { EthRecordAvailabilityAfterComponent } from '../eth-record-availability-after/eth-record-availability-after.component';
 import { EthLocationPageComponent } from '../eth-location-page/eth-location-page.component';
@@ -10,7 +9,6 @@ import { EthViewItAfterComponent } from '../eth-view-it-after/eth-view-it-after.
 import { EthIllLinkComponent } from '../eth-ill-link/eth-ill-link.component';
 import { EthRequestHintsComponent } from '../eth-request-hints/eth-request-hints.component';
 import { EthChatComponent } from '../eth-chat/eth-chat.component';
-
 
 
 // Define the map
@@ -22,7 +20,6 @@ export const selectorComponentMap = new Map<string, any>([
     ['nde-entity-layout-after', EthLocationPageComponent],
     ['nde-login-form-content-bottom', EthRegistrationLinkComponent],
     ['nde-full-display-side-bar-bottom', EthFullDisplaySideBarAfterComponent],
-    ['nde-personal-details-info-after', EthChangeAddressComponent],
     ['nde-personal-settings-before', EthIdpWarningComponent],
     ['nde-requests-top', EthIdpWarningComponent],
     ['nde-requests-after', EthIllLinkComponent],
