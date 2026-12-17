@@ -11,11 +11,9 @@ export class EthGeoRefService {
 
   private readonly graphUrlPois = 'https://daas.library.ethz.ch/rib/v3/graph/pois';
   private readonly graphUrlGnd = 'https://daas.library.ethz.ch/rib/v3/graph/places-by-gnd-list';
-  private readonly ethoramaUrl = 'https://api.library.ethz.ch/ethorama/v1/pois?apikey=BKFefOQWF3VGq2sreNcyLqK7Gob61xO9jnLQAd0wy82ktIYn&pageSize=100&details=false';
+  private readonly ethoramaPoisUrl = 'https://daas.library.ethz.ch/rib/v3/places/ethorama/pois?pageSize=100&details=false';
   private readonly lobidUrl = 'https://daas.library.ethz.ch/rib/v3/places/lobid/gnds';
-  //private readonly graphUrlEmaps = 'https://daas.library.ethz.ch/rib/v3/graph/e-maps';
-  //private readonly graphUrlErara = 'https://daas.library.ethz.ch/rib/v3/graph/e-rara-items';
-
+  
   constructor(
     private httpClient: HttpClient,
     private ethErrorHandlingService: EthErrorHandlingService
@@ -26,9 +24,9 @@ export class EthGeoRefService {
     return this.httpClient.get<LobidAPIResponse>(`${this.lobidUrl}?gnds=${gnds.split(',').map(encodeURIComponent).join(',')}`);
   }
 
-  // https://api.library.ethz.ch/ethorama/v1/pois?apikey=BKFefOQWF3VGq2sreNcyLqK7Gob61xO9jnLQAd0wy82ktIYn&pageSize=100&details=false&docId=990038990900205503
+  // https://daas.library.ethz.ch/rib/v3/places/ethorama/pois?pageSize=100&details=false&docId=990004111940205503
   getPlacesFromETHorama(docId: string): Observable<EthoramaAPIResponse> {
-    return this.httpClient.get<EthoramaAPIResponse>(`${this.ethoramaUrl}&docId=${encodeURIComponent(docId)}`);
+    return this.httpClient.get<EthoramaAPIResponse>(`${this.ethoramaPoisUrl}&docId=${encodeURIComponent(docId)}`);
   }
   
 
@@ -75,17 +73,5 @@ export class EthGeoRefService {
     );
     return forkJoin(enrichedPois$);
   }
- 
-  // https://daas.library.ethz.ch/rib/v3/graph/e-rara-items/990038990900205503?edges=true
-  /*getEraraRelatedPlacesFromGraph(docId: string): Observable<GraphRelatedPlacesResponse> {
-    const url = `${this.graphUrlErara}/${docId}?edges=true`;
-    return this.httpClient.get<GraphRelatedPlacesResponse>(url);
-  } */ 
-  
-  // https://daas.library.ethz.ch/rib/v3/graph/e-maps/99117998955005503?edges=true
-  /*getEmapsRelatedPlacesFromGraph(docId: string): Observable<GraphRelatedPlacesResponse> {
-    const url = `${this.graphUrlEmaps}/${docId}?edges=true`;
-    return this.httpClient.get<GraphRelatedPlacesResponse>(url);
-  } */ 
   
 }

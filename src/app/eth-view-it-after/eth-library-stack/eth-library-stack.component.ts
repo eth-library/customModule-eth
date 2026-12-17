@@ -8,6 +8,7 @@
 // https://jira.ethz.ch/browse/SLSP-1999
 
 // cdi_librarystack_primary_159090
+// 99120976277705503
 
 import { ChangeDetectionStrategy, Component, Renderer2, DestroyRef, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
@@ -54,7 +55,6 @@ export class EthLibraryStackComponent {
     });
   }
 
-  // cdi_librarystack_primary_159090
   ngAfterViewInit() {
     this.observeLibraryStackLinks();
     this.observeLanguageChanges();

@@ -10,10 +10,11 @@ import { GraphGeoInfoAPIResponse, EthoramaAPIResponse, WikidataPlaceAPIResponse,
 })
 export class EthLocationPageService {
 
-    private baseurlETHorama = 'https://api.library.ethz.ch/ethorama/v1/pois';
-    private baseurlTopics = 'https://api.library.ethz.ch/geo/v1/geo-topics';
-    private baseurlMaps = 'https://api.library.ethz.ch/geo/v1/maps';
-    private baseurlPoi = 'https://api.library.ethz.ch/geo/v1/pois';
+    private baseurlETHorama = 'https://daas.library.ethz.ch/rib/v3/places/ethorama/pois';
+    private baseurlTopics = 'https://daas.library.ethz.ch/rib/v3/graph/places';
+    private baseurlMaps = 'https://daas.library.ethz.ch/rib/v3/graph/maps';
+    private baseurlPoi = 'https://daas.library.ethz.ch/rib/v3/graph/pois';
+    
     private baseurlWikidataByQID = 'https://daas.library.ethz.ch/rib/v3/places';
     private baseUrlIdentifierForLccn = 'https://daas.library.ethz.ch/rib/v3/places/lccn-identifier';
 
@@ -22,9 +23,8 @@ export class EthLocationPageService {
         private ethErrorHandlingService: EthErrorHandlingService,
     ) {}
 
-    // https://api.library.ethz.ch/ethorama/v1/pois?apikey=XKosnD8xM5AuyvuovfebqpHUzkrMi0qqlVKcM5gHYDANCyds&details=false&qId=Q15283
     getPlaceFromETHorama(qid: string): Observable<EthoramaAPIResponse> {
-      const url = `${this.baseurlETHorama}?apikey=XKosnD8xM5AuyvuovfebqpHUzkrMi0qqlVKcM5gHYDANCyds&details=false&qId=${encodeURIComponent(qid)}`;
+      const url = `${this.baseurlETHorama}?details=false&qId=${encodeURIComponent(qid)}`;
       return this.http.get<EthoramaAPIResponse>(url).pipe(
         catchError((e) => {
           // if not found: HTTP 500
@@ -35,9 +35,8 @@ export class EthLocationPageService {
     }
 
 
-    // https://api.library.ethz.ch/geo/v1/pois?apikey=Hnwc3kaBnR51pXTenynY7BnG10cgtsDf4YWIA5AbA0Lm9Uq9&edges=true&qid=Q15283
     getPoiFromGeoGraph(gnd: string | undefined, qid: string | undefined): Observable<GraphGeoInfoAPIResponse> {
-      const url = `${this.baseurlPoi}?apikey=Hnwc3kaBnR51pXTenynY7BnG10cgtsDf4YWIA5AbA0Lm9Uq9&edges=true&qid=${encodeURIComponent(qid ?? '')}&gnd=${encodeURIComponent(gnd ?? '')}`;
+      const url = `${this.baseurlPoi}?edges=true&qid=${encodeURIComponent(qid ?? '')}&gnd=${encodeURIComponent(gnd ?? '')}`;
       return this.http.get<GraphGeoInfoAPIResponse>(url).pipe(
         catchError((e) => {
           this.ethErrorHandlingService.logError(e, 'EthLocationPageService.getPoiFromGeoGraph');
@@ -47,9 +46,8 @@ export class EthLocationPageService {
     }
 
 
-    // https://api.library.ethz.ch/geo/v1/geo-topics/?apikey=Hnwc3kaBnR51pXTenynY7BnG10cgtsDf4YWIA5AbA0Lm9Uq9&edges=true&q=Q15283
     getTopicsFromGeoGraph(gnd: string | undefined, qid: string | undefined): Observable<GraphGeoInfoAPIResponse> {
-      const url = `${this.baseurlTopics}?apikey=Hnwc3kaBnR51pXTenynY7BnG10cgtsDf4YWIA5AbA0Lm9Uq9&edges=false&qid=${encodeURIComponent(qid ?? '')}&gnd=${encodeURIComponent(gnd ?? '')}`;
+      const url = `${this.baseurlTopics}?edges=false&qid=${encodeURIComponent(qid ?? '')}&gnd=${encodeURIComponent(gnd ?? '')}`;
       return this.http.get<GraphGeoInfoAPIResponse>(url).pipe(
         catchError((e) => {
           this.ethErrorHandlingService.logError(e, 'EthLocationPageService.getTopicsFromGeoGraph');
@@ -61,7 +59,7 @@ export class EthLocationPageService {
 
     // https://daas.library.ethz.ch/rib/v3/graph/maps?lat=47.349952&lon=8.490838
     getMapsFromGeoGraph(lat: string, lng: string): Observable<GraphGeoInfoAPIResponse> {
-      const url = `${this.baseurlMaps}?apikey=Hnwc3kaBnR51pXTenynY7BnG10cgtsDf4YWIA5AbA0Lm9Uq9&edges=true&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`;
+      const url = `${this.baseurlMaps}?edges=true&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`;
       return this.http.get<GraphGeoInfoAPIResponse>(url).pipe(
         catchError((e) => {
           this.ethErrorHandlingService.logError(e, 'EthLocationPageService.getMapsFromGeoGraph');

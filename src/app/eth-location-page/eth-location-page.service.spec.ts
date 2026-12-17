@@ -36,11 +36,9 @@ describe('EthLocationPageService', () => {
   it('requests ETHorama place by qid', () => {
     service.getPlaceFromETHorama('Q123').subscribe();
 
-    const req = httpMock.expectOne((request) =>
-      request.url.startsWith('https://api.library.ethz.ch/ethorama/v1/pois')
-    );
+    const req = httpMock.expectOne('https://daas.library.ethz.ch/rib/v3/places/ethorama/pois?details=false&qId=Q123');
     expect(req.request.method).toBe('GET');
-    expect(req.request.urlWithParams).toContain('qId=Q123');
+    expect(req.request.urlWithParams).not.toContain('apikey');
     req.flush({ items: [] });
   });
 
@@ -48,12 +46,9 @@ describe('EthLocationPageService', () => {
   it('requests topics from geo graph', () => {
     service.getTopicsFromGeoGraph('G1', 'Q1').subscribe();
 
-    const req = httpMock.expectOne((request) =>
-      request.url.startsWith('https://api.library.ethz.ch/geo/v1/geo-topics')
-    );
+    const req = httpMock.expectOne('https://daas.library.ethz.ch/rib/v3/graph/places?edges=false&qid=Q1&gnd=G1');
     expect(req.request.method).toBe('GET');
-    expect(req.request.urlWithParams).toContain('qid=Q1');
-    expect(req.request.urlWithParams).toContain('gnd=G1');
+    expect(req.request.urlWithParams).not.toContain('apikey');
     req.flush({ features: [] });
   });
 
@@ -61,12 +56,9 @@ describe('EthLocationPageService', () => {
   it('requests maps from geo graph', () => {
     service.getMapsFromGeoGraph('47.3', '8.5').subscribe();
 
-    const req = httpMock.expectOne((request) =>
-      request.url.startsWith('https://api.library.ethz.ch/geo/v1/maps')
-    );
+    const req = httpMock.expectOne('https://daas.library.ethz.ch/rib/v3/graph/maps?edges=true&lat=47.3&lon=8.5');
     expect(req.request.method).toBe('GET');
-    expect(req.request.urlWithParams).toContain('lat=47.3');
-    expect(req.request.urlWithParams).toContain('lon=8.5');
+    expect(req.request.urlWithParams).not.toContain('apikey');
     req.flush({ features: [] });
   });
 
@@ -113,9 +105,7 @@ describe('EthLocationPageService', () => {
       }
     });
 
-    const req = httpMock.expectOne((request) =>
-      request.url.startsWith('https://api.library.ethz.ch/ethorama/v1/pois')
-    );
+    const req = httpMock.expectOne('https://daas.library.ethz.ch/rib/v3/places/ethorama/pois?details=false&qId=Q1');
     req.flush('boom', { status: 500, statusText: 'Server Error' });
   });
 
@@ -130,9 +120,7 @@ describe('EthLocationPageService', () => {
       }
     });
 
-    const req = httpMock.expectOne((request) =>
-      request.url.startsWith('https://api.library.ethz.ch/geo/v1/pois')
-    );
+    const req = httpMock.expectOne('https://daas.library.ethz.ch/rib/v3/graph/pois?edges=true&qid=Q1&gnd=G1');
     req.flush('boom', { status: 500, statusText: 'Server Error' });
   });
 
@@ -147,9 +135,7 @@ describe('EthLocationPageService', () => {
       }
     });
 
-    const req = httpMock.expectOne((request) =>
-      request.url.startsWith('https://api.library.ethz.ch/geo/v1/geo-topics')
-    );
+    const req = httpMock.expectOne('https://daas.library.ethz.ch/rib/v3/graph/places?edges=false&qid=Q1&gnd=G1');
     req.flush('boom', { status: 500, statusText: 'Server Error' });
   });
 
@@ -164,9 +150,7 @@ describe('EthLocationPageService', () => {
       }
     });
 
-    const req = httpMock.expectOne((request) =>
-      request.url.startsWith('https://api.library.ethz.ch/geo/v1/maps')
-    );
+    const req = httpMock.expectOne('https://daas.library.ethz.ch/rib/v3/graph/maps?edges=true&lat=47.3&lon=8.5');
     req.flush('boom', { status: 500, statusText: 'Server Error' });
   });
 

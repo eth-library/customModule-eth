@@ -43,8 +43,9 @@ describe('EthGeoRefService', () => {
   it('requests places from ETHorama with docId', () => {
     service.getPlacesFromETHorama('990038990900205503').subscribe();
 
-    const req = httpMock.expectOne(r => r.url.includes('https://api.library.ethz.ch/ethorama/v1/pois') && r.url.includes('docId=990038990900205503'));
+    const req = httpMock.expectOne('https://daas.library.ethz.ch/rib/v3/places/ethorama/pois?pageSize=100&details=false&docId=990038990900205503');
     expect(req.request.method).toBe('GET');
+    expect(req.request.urlWithParams).not.toContain('apikey');
     req.flush({ items: [] });
   });
   
